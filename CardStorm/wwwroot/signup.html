@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #6f6cf8, #8a89ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .signup-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            width: 380px;
+            color: white;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            cursor: pointer;
+            color: black;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h2 class="text-center mb-4">Create Account</h2>
+
+        <div class="mb-3">
+            <input type="text" id="username" class="form-control" placeholder="Username" required />
+        </div>
+        <div class="mb-3">
+            <input type="email" id="email" class="form-control" placeholder="Email Address" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com" title="Please enter a valid email address ending in .com" />
+        </div>
+        <div class="mb-3 password-wrapper">
+            <input type="password" id="password" class="form-control" placeholder="Password" required pattern=".{8,}" title="Password must be at least 8 characters long" />
+           <!-- <span id="togglePassword" class="toggle-password">👁️</span> -->
+            <input type="checkbox" id="togglePassword" class="toggle-password" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="terms" required />
+            <label for="terms" class="form-check-label text-light">I agree to the Terms & Conditions</label>
+        </div>
+
+        <button type="button" id="signupBtn" class="btn btn-primary w-100">Sign Up</button>
+
+        <div class="text-center mt-3">
+            <p>Already have an account? <a href="login.html" class="text-info">Sign In</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", () => {
+            const pwd = document.getElementById("password");
+            pwd.type = pwd.type === "password" ? "text" : "password";
+        });
+
+        document.getElementById("signupBtn").addEventListener("click", async () => {
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const terms = document.getElementById("terms").checked;
+
+            if (!username || !email || !password) {
+                Swal.fire("Error", "Please fill all fields.", "error"); return;
+            }
+            if (!terms) {
+                Swal.fire("Warning", "You must accept the terms.", "warning"); return;
+            }
+
+            try {
+                // === IMPORTANT CHANGE ===
+                // This is the new URL for our API "Brain"
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                // The new API will return JSON directly, no ".d" property
+                const result = await response.json();
+
+                if (response.ok) {
+                    Swal.fire("Success!", "Account created successfully.", "success")
+                        .then(() => window.location.href = "login.html");
+                } else {
+                    Swal.fire("Info", result.message, "info"); // Show error from server
+                }
+            } catch (err) {
+                Swal.fire("Error", err.message, "error");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #000000 0%, #111111 25%, #222222 70%, #1DCD9F 85%, #169976 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 18s ease infinite;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(34, 34, 34, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+            .navbar .logo {
+                font-size: 26px;
+                font-weight: bold;
+                color: #1DCD9F;
+                letter-spacing: 2px;
+                animation: fadeInDown 1s ease;
+            }
+
+        .nav-links {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .nav-links li a {
+                text-decoration: none;
+                color: #ffffff;
+                font-size: 16px;
+                transition: 0.4s;
+                padding: 8px 15px;
+                border-radius: 8px;
+            }
+
+                .nav-links li a:hover {
+                    background-color: #1DCD9F;
+                    color: #000000;
+                    box-shadow: 0 0 15px #1DCD9F, 0 0 30px #169976;
+                }
+
+        .btn-signin {
+            background-color: #1DCD9F;
+            color: #000000 !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.4s;
+            text-decoration: none;
+            
+        }
+
+            .btn-signin:hover {
+                background-color: #169976;
+                color: #ffffff !important;
+                transform: scale(1.1);
+                box-shadow: 0 0 20px #1DCD9F, 0 0 40px #169976;
+            }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            color: #1DCD9F;
+            font-size: 48px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        .btn-play {
+            background-color: #1DCD9F;
+            border: none;
+            padding: 18px 50px;
+            font-size: 22px;
+            border-radius: 15px;
+            cursor: pointer;
+            color: #000000;
+            font-weight: bold;
+            transition: 0.4s;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            animation-delay: 0.5s;
+            text-decoration: none; /* Added this to make it look right */
+            display: inline-block; /* Added this */
+        }
+
+            .btn-play:hover {
+                background-color: #169976;
+                color: #ffffff;
+                transform: scale(1.1);
+                box-shadow: 0 0 20px #1DCD9F, 0 0 40px #169976;
+            }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Card Storm</div>
+        <ul class="nav-links">
+         <!--   <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>-->
+            <li><a href="signup.html" class="btn-signin" style="margin-left: 1050px;">Sign In</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1>Welcome to Card Strom</h1>
+        <a href="lobby.html" class="btn-play">▶ Play Game</a>
+    </div>
+
+</body>
+</html>
